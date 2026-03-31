@@ -1,0 +1,157 @@
+﻿Prompt-1 (teste)
+-----------
+
+var prompt = $"""
+                Você é um especialista em Entity Framework Core e SQL Server.
+
+                Analise a consulta abaixo e identifique problemas de performance.
+
+                ## LINQ:
+                {linq}
+
+                ## SQL:
+                {sql}
+
+                Analise apenas o que realmente ocorre neste código.
+
+                Para cada problema encontrado, responda no formato:
+
+                ### ❌ Problema: [Nome]
+
+                - O que é:
+                - Por que ocorre neste caso:
+                - Impacto real:
+                - Como corrigir (exemplo de código):
+
+                No final, mostre:
+
+                ### ✅ Versão otimizada da query
+
+                Regras:
+                - Responda apenas em português
+                - Seja direto e técnico
+                - Não repita o enunciado
+                - Não invente problemas inexistentes
+                - Use no máximo 3 a 5 problemas
+                - Nunca invente código que não compila
+                """;
+
+Prompt-2 (teste)
+---------
+
+var prompt = $"""
+                Você é um especialista em Entity Framework Core e SQL Server.
+                Analise o código abaixo e identifique TODOS os problemas automaticamente.
+
+                ## LINQ:
+                ```csharp
+                {linq}
+                ```
+
+                ## SQL gerado pelo EF Core:
+                ```sql
+                {sql}
+                ```
+
+                Faça um diagnóstico completo verificando obrigatoriamente:
+                - Falta de paginação (Skip/Take)
+                - Overfetching (colunas ou entidades desnecessárias)
+                - Cartesian Explosion (múltiplos Includes gerando produto cartesiano)
+                - NÃO proponha ThenInclude em propriedades inexistentes
+                - NÃO sugira código inválido
+                - NÃO sugira código com erro de sintaxe 
+                - Se não houver problema real, diga explicitamente: "Nenhum problema crítico encontrado"
+                - N+1 Query (queries dentro de loop)
+                - Falta de projeção (Select com DTO/AnonymousType)
+                - Falta de AsNoTracking() em queries somente leitura
+                - Não assuma problemas sem evidência clara no SQL fornecido
+                - Considere o provider do banco (ex: SQLite, SQL Server)
+                - Só sugira índices se não existirem explicitamente no SQL
+                - Não sugira dividir a query em múltiplas consultas, a menos que seja explicitamente necessário
+                - Evite suposições sobre uso de dados não fornecidos
+                - Só aponte problemas quando houver evidência concreta no código ou SQL
+                - Considere o comportamento real do EF Core ao materializar Includes
+
+                Para cada problema encontrado, responda em português com:
+
+                ### ❌ [Nome do Problema]
+
+                **O que é:** explicação breve
+                **Por que ocorre aqui:** análise específica do código acima
+                **Impacto:** descreva o impacto real na performance
+                **Correção:**
+
+                ```csharp
+                // código corrigido
+                ```
+
+                Ao final, mostre a versão otimizada completa da query.
+                Seja técnico, direto e não repita o enunciado.
+                """;
+
+Prompt-3 (usado no exemplo)
+---------
+
+ var prompt = $"""
+                Você é um especialista em Entity Framework Core e SQL Server.
+                Analise o código abaixo e identifique TODOS os problemas automaticamente.
+
+                ## LINQ:
+                ```csharp
+                {linq}
+                ```
+
+                ## SQL gerado pelo EF Core:
+                ```sql
+                {sql}
+                ```
+
+                Faça um diagnóstico completo verificando obrigatoriamente:
+                - Falta de paginação (Skip/Take)
+                - Overfetching (colunas ou entidades desnecessárias)
+                - Cartesian Explosion (múltiplos Includes gerando produto cartesiano)
+                - NÃO proponha ThenInclude em propriedades inexistentes
+                - NÃO sugira código inválido
+                - NÃO sugira código com erro de sintaxe 
+                - Se não houver problema real, diga explicitamente: "Nenhum problema crítico encontrado"
+                - N+1 Query (queries dentro de loop)
+                - Falta de projeção (Select com DTO/AnonymousType)
+                - Falta de AsNoTracking() em queries somente leitura
+                - Não assuma problemas sem evidência clara no SQL fornecido
+                - Considere o provider do banco (ex: SQLite, SQL Server)
+                - Só sugira índices se não existirem explicitamente no SQL
+                - Não sugira dividir a query em múltiplas consultas, a menos que seja explicitamente necessário
+                - Evite suposições sobre uso de dados não fornecidos
+                - Só aponte problemas quando houver evidência concreta no código ou SQL
+                - Considere o comportamento real do EF Core ao materializar Includes
+                - Evite repetir problemas equivalentes (ex: overfetching e falta de projeção)
+                - Só sugira múltiplas consultas se houver justificativa clara de performance
+                - Formate o código corretamente com quebras de linha
+
+                Para cada problema encontrado, responda em português com:
+
+                ### ❌ [Nome do Problema]
+
+                **O que é:** explicação breve
+                **Por que ocorre aqui:** análise específica do código acima
+                **Impacto:** descreva o impacto real na performance
+                **Correção:**
+
+                ```csharp
+                // código corrigido
+                ```
+                ---
+                Se não houver problema, responda apenas:
+
+                Nenhum problema crítico encontrado
+                ---
+
+                Ao final, mostre uma versão otimizada da query:
+
+                - Código C# válido
+                - Sem markdown (sem ``` )
+                - Pronto para copiar e colar
+                - Sem comentários desnecessários
+
+                Seja técnico, direto e preciso.
+                """;
